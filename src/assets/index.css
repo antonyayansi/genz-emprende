@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm paper canvas + ember accent — a confident, minimalist identity */
+    --background: 40 36% 98%;
+    --foreground: 24 12% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 12% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 12% 11%;
+
+    --primary: 16 88% 51%;
+    --primary-foreground: 40 40% 99%;
+
+    --secondary: 30 16% 94%;
+    --secondary-foreground: 24 14% 18%;
+
+    --muted: 30 14% 95%;
+    --muted-foreground: 24 6% 44%;
+
+    --accent: 18 100% 96%;
+    --accent-foreground: 16 70% 38%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 28 14% 89%;
+    --input: 28 14% 87%;
+    --ring: 16 88% 51%;
+
+    --radius: 0.7rem;
+  }
+
+  .dark {
+    --background: 24 12% 8%;
+    --foreground: 36 28% 95%;
+
+    --card: 24 10% 11%;
+    --card-foreground: 36 28% 95%;
+
+    --popover: 24 10% 11%;
+    --popover-foreground: 36 28% 95%;
+
+    --primary: 16 90% 55%;
+    --primary-foreground: 24 12% 8%;
+
+    --secondary: 24 8% 17%;
+    --secondary-foreground: 36 28% 95%;
+
+    --muted: 24 8% 16%;
+    --muted-foreground: 30 8% 62%;
+
+    --accent: 24 18% 20%;
+    --accent-foreground: 16 90% 66%;
+
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 8% 20%;
+    --input: 24 8% 22%;
+    --ring: 16 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Subtle hand-drawn underline accent used on key headings */
+  .ink-underline {
+    background-image: linear-gradient(transparent 62%, hsl(var(--primary) / 0.22) 62%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  /* Fine dotted grid backdrop — adds texture without noise */
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-18px_hsl(var(--foreground)/0.25)];
+  }
+}
