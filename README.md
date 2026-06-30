@@ -1,4 +1,4 @@
-# RUTA FORMAL · Crece, Formalízate, Emprende
+# RUTA FORMAL · Crece, Formalízate, Emprende v2
 
 Plataforma LMS para el programa de capacitación y formalización de jóvenes
 independientes de **25 a 29 años en Lima Metropolitana**.
