@@ -13,6 +13,17 @@ const router = createRouter({
       component: () => import("@/views/HomeView.vue"),
     },
     {
+      path: "/inscripcion",
+      name: "inscripcion",
+      component: () => import("@/views/InscripcionView.vue"),
+    },
+    {
+      path: "/inscripcion/confirmar",
+      name: "inscripcion-confirmar",
+      component: () => import("@/views/InscripcionConfirmarView.vue"),
+      meta: { requiresAuth: true },
+    },
+    {
       path: "/cursos",
       name: "courses",
       component: () => import("@/views/CoursesView.vue"),
@@ -32,7 +43,18 @@ const router = createRouter({
       path: "/dashboard",
       name: "dashboard",
       component: () => import("@/views/DashboardView.vue"),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, requiresOnboarding: true },
+    },
+    {
+      path: "/recursos",
+      name: "resources",
+      component: () => import("@/views/ResourcesView.vue"),
+    },
+    {
+      path: "/admin",
+      name: "admin",
+      component: () => import("@/views/AdminView.vue"),
+      meta: { requiresAuth: true, requiresAdmin: true },
     },
     {
       path: "/login",
@@ -60,9 +82,30 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: "login", query: { next: to.fullPath } };
   }
-  if (to.meta.guestOnly && auth.isAuthenticated) {
+
+  if (to.meta.requiresAdmin && !auth.isAdmin) {
     return { name: "dashboard" };
   }
+
+  if (
+    to.meta.requiresOnboarding &&
+    auth.isAuthenticated &&
+    auth.needsOnboarding &&
+    to.name !== "inscripcion" &&
+    to.name !== "inscripcion-confirmar"
+  ) {
+    const pending = sessionStorage.getItem("ruta-formal-pending");
+    if (pending) return { name: "inscripcion-confirmar" };
+    return { name: "inscripcion" };
+  }
+
+  if (to.meta.guestOnly && auth.isAuthenticated) {
+    const pending = sessionStorage.getItem("ruta-formal-pending");
+    if (pending) return { name: "inscripcion-confirmar" };
+    if (auth.needsOnboarding) return { name: "inscripcion" };
+    return { name: "dashboard" };
+  }
+
   return true;
 });
 

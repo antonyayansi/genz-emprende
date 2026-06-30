@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
-import type { Profile } from "@/types/database";
+import type { OnboardingData, Profile } from "@/types/database";
 
 export const useAuthStore = defineStore("auth", () => {
   const user = ref<User | null>(null);
@@ -12,6 +12,10 @@ export const useAuthStore = defineStore("auth", () => {
   const loading = ref(false);
 
   const isAuthenticated = computed(() => !!user.value);
+  const isAdmin = computed(() => profile.value?.role === "admin");
+  const needsOnboarding = computed(
+    () => isAuthenticated.value && !profile.value?.onboarding_completed,
+  );
 
   const displayName = computed(() => {
     return (
@@ -85,6 +89,35 @@ export const useAuthStore = defineStore("auth", () => {
     }
   }
 
+  async function updateProfile(data: Partial<Profile>) {
+    if (!user.value) throw new Error("No hay sesión activa.");
+    const { error } = await supabase
+      .from("profiles")
+      .update(data)
+      .eq("id", user.value.id);
+    if (error) throw error;
+    await fetchProfile();
+  }
+
+  async function completeOnboarding(data: OnboardingData) {
+    if (!user.value) throw new Error("Necesitas iniciar sesión.");
+    const { error } = await supabase.from("profiles").update({
+      full_name: data.full_name,
+      dni: data.dni,
+      phone: data.phone,
+      age: data.age,
+      district: data.district,
+      occupation: data.occupation,
+      income_range: data.income_range,
+      education_level: data.education_level,
+      route: data.route,
+      chatbot_answers: data.chatbot_answers ?? {},
+      onboarding_completed: true,
+    }).eq("id", user.value.id);
+    if (error) throw error;
+    await fetchProfile();
+  }
+
   async function signOut() {
     await supabase.auth.signOut();
     setSession(null);
@@ -98,10 +131,14 @@ export const useAuthStore = defineStore("auth", () => {
     initialized,
     loading,
     isAuthenticated,
+    isAdmin,
+    needsOnboarding,
     displayName,
     avatarUrl,
     initialize,
     fetchProfile,
+    updateProfile,
+    completeOnboarding,
     signInWithGoogle,
     signOut,
   };

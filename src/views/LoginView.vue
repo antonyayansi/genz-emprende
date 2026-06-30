@@ -13,9 +13,9 @@ const route = useRoute();
 const submitting = ref(false);
 
 const benefits = [
-  "Acceso a todos los cursos, gratis",
-  "Guarda tu progreso automáticamente",
-  "Retoma desde cualquier dispositivo",
+  "Acceso a los 6 módulos del programa",
+  "Guarda tu progreso y entregables",
+  "Biblioteca de recursos y herramientas del Estado",
 ];
 
 async function login() {
@@ -35,9 +35,9 @@ async function login() {
     <!-- Lado del formulario -->
     <div class="flex items-center justify-center px-6 py-16">
       <div class="w-full max-w-sm">
-        <h1 class="font-display text-3xl font-bold tracking-tight">Bienvenido/a de vuelta</h1>
+        <h1 class="font-display text-3xl font-bold tracking-tight text-primary">Entra a RUTA FORMAL</h1>
         <p class="mt-2 text-muted-foreground">
-          Entra para acceder a tus cursos y tu progreso.
+          Inicia sesión para acceder a tus módulos y tu progreso.
         </p>
 
         <Button
@@ -57,8 +57,8 @@ async function login() {
 
         <p class="mt-10 text-center text-sm text-muted-foreground">
           ¿Solo mirando?
-          <RouterLink to="/cursos" class="font-medium text-primary hover:underline">
-            Explora los cursos
+          <RouterLink to="/inscripcion" class="font-medium text-primary hover:underline">
+            Inscribirme al programa
           </RouterLink>
         </p>
       </div>
@@ -72,8 +72,8 @@ async function login() {
       </div>
       <div class="relative px-12 pb-16">
         <p class="font-display text-3xl font-bold leading-tight">
-          Tu emprendimiento merece
-          <span class="text-primary">ser formal.</span>
+          Crece, formalízate y
+          <span class="text-cta">emprende.</span>
         </p>
         <ul class="mt-8 space-y-3">
           <li

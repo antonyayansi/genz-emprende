@@ -22,6 +22,12 @@ export const useCoursesStore = defineStore("courses", () => {
     courses.value.filter((c) => enrolledCourseIds.value.has(c.id)),
   );
 
+  const programModules = computed(() =>
+    courses.value
+      .filter((c) => c.category === "RUTA FORMAL")
+      .sort((a, b) => (a.month_number ?? a.position) - (b.month_number ?? b.position)),
+  );
+
   async function fetchCatalog() {
     loadingCatalog.value = true;
     try {
@@ -35,10 +41,10 @@ export const useCoursesStore = defineStore("courses", () => {
       courses.value = (data ?? []).map((row) => {
         const modules = (row as unknown as { modules?: { lessons: { id: string }[] }[] })
           .modules;
-        const lessonCount =
-          modules?.reduce((sum, m) => sum + (m.lessons?.length ?? 0), 0) ?? 0;
+        const lessonIds = modules?.flatMap((m) => m.lessons?.map((l) => l.id) ?? []) ?? [];
+        const lessonCount = lessonIds.length;
         const { modules: _omit, ...course } = row as Course & { modules?: unknown };
-        return { ...(course as Course), lessonCount } satisfies CourseWithMeta;
+        return { ...(course as Course), lessonCount, lessonIds } satisfies CourseWithMeta;
       });
     } finally {
       loadingCatalog.value = false;
@@ -107,6 +113,29 @@ export const useCoursesStore = defineStore("courses", () => {
     enrolledCourseIds.value = new Set(enrolledCourseIds.value).add(courseId);
   }
 
+  function isModuleUnlocked(courseId: string): boolean {
+    const modules = programModules.value;
+    const idx = modules.findIndex((m) => m.id === courseId);
+    if (idx <= 0) return true;
+    const prev = modules[idx - 1];
+    const prevIds = prev.lessonIds ?? [];
+    if (!prevIds.length) return true;
+    const done = prevIds.filter((id) => completedLessonIds.value.has(id)).length;
+    return done >= Math.ceil(prevIds.length * 0.5);
+  }
+
+  async function fetchLessonIdsForCourse(courseId: string): Promise<string[]> {
+    const { data } = await supabase
+      .from("modules")
+      .select("lessons(id)")
+      .eq("course_id", courseId);
+    return (
+      (data as { lessons: { id: string }[] }[] | null)?.flatMap((m) =>
+        m.lessons?.map((l) => l.id) ?? [],
+      ) ?? []
+    );
+  }
+
   async function setLessonCompleted(lessonId: string, completed: boolean) {
     if (!auth.user) throw new Error("Necesitas iniciar sesión.");
     if (completed) {
@@ -139,12 +168,15 @@ export const useCoursesStore = defineStore("courses", () => {
     completedLessonIds,
     loadingCatalog,
     enrolledCourses,
+    programModules,
     fetchCatalog,
     fetchUserData,
     fetchCourseBySlug,
     isEnrolled,
     isLessonCompleted,
     courseProgress,
+    isModuleUnlocked,
+    fetchLessonIdsForCourse,
     enroll,
     setLessonCompleted,
   };

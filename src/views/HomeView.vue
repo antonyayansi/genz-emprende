@@ -1,51 +1,42 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { onMounted } from "vue";
 import { RouterLink } from "vue-router";
 import {
   ArrowRight,
-  FileText,
-  ShieldCheck,
-  Sparkles,
+  Briefcase,
+  CheckCircle2,
+  Rocket,
+  Store,
+  Target,
   TrendingUp,
-  Wallet,
-  Receipt,
+  Users,
 } from "lucide-vue-next";
 import { useCoursesStore } from "@/stores/courses";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import CourseCard from "@/components/CourseCard.vue";
-import { Skeleton } from "@/components/ui/skeleton";
 
 const store = useCoursesStore();
-const featured = computed(() => store.courses.slice(0, 3));
 
-const pillars = [
-  {
-    icon: FileText,
-    title: "Regístrate bien",
-    desc: "Pasa de la informalidad a un negocio en regla, sin trámites confusos.",
-  },
-  {
-    icon: Receipt,
-    title: "Factura y cumple",
-    desc: "Impuestos y facturación electrónica explicados como te los explicaría un amigo.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Protégete",
-    desc: "Seguridad social y salud cuando trabajas por tu cuenta.",
-  },
-  {
-    icon: Wallet,
-    title: "Ordena tu plata",
-    desc: "Separa tus finanzas y toma decisiones con números claros.",
-  },
+const benefits = [
+  { icon: Rocket, title: "Aprende vendiendo", desc: "Metodología práctica: Design Thinking, Lean Startup y Scrum." },
+  { icon: Store, title: "Formalízate paso a paso", desc: "RUC, régimen tributario y herramientas del Estado integradas." },
+  { icon: TrendingUp, title: "Crece con acompañamiento", desc: "6 meses de módulos con hitos claros y entregables medibles." },
+  { icon: Target, title: "Capital semilla", desc: "Los 4 mejores emprendimientos reciben S/ 5,000 al finalizar." },
 ];
 
-const steps = [
-  { n: "01", title: "Crea tu cuenta", desc: "Entra con Google en segundos. Sin formularios eternos." },
-  { n: "02", title: "Elige tu ruta", desc: "Inscríbete en los cursos que necesitas hoy." },
-  { n: "03", title: "Avanza a tu ritmo", desc: "Marca lecciones, mide tu progreso y formaliza de verdad." },
+const months = [
+  { n: 1, title: "Bootcamp de ventas", hito: "Primeras ventas y redes" },
+  { n: 2, title: "Costos y precios", hito: "Flujo de caja definido" },
+  { n: 3, title: "Marketing con IA", hito: "Campaña digital activa" },
+  { n: 4, title: "Imagen y catálogo", hito: "Plan de negocio completo" },
+  { n: 5, title: "Formalización", hito: "RUC activo" },
+  { n: 6, title: "Cierre y feria", hito: "Pitch final y vitrina" },
+];
+
+const testimonials = [
+  { name: "Carlos, 27 años", text: "En 3 meses pasé de vender por WhatsApp a tener mi RUC y facturar.", route: "Autoempleo" },
+  { name: "María, 28 años", text: "El programa me ayudó a ordenar mis finanzas y crecer en redes.", route: "Autoempleo" },
+  { name: "Luis, 26 años", text: "Con la ruta de empleo formal conseguí mi Certificado Único Laboral.", route: "Empleo formal" },
 ];
 
 onMounted(() => {
@@ -56,121 +47,159 @@ onMounted(() => {
 <template>
   <div>
     <!-- HERO -->
-    <section class="relative overflow-hidden border-b border-border">
-      <div class="dot-grid absolute inset-0 opacity-70" aria-hidden="true" />
-      <div
-        class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
-        aria-hidden="true"
-      />
+    <section class="relative overflow-hidden border-b border-border bg-background">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-cta/5" />
       <div class="container relative py-20 md:py-28">
         <div class="max-w-3xl animate-fade-up">
-          <Badge variant="ink" class="mb-6">
-            <Sparkles class="h-3 w-3" /> Formalización del trabajo para la Gen&nbsp;Z
+          <Badge class="mb-6 bg-primary text-primary-foreground">
+            Programa de 6 meses · Lima Metropolitana
           </Badge>
-          <h1 class="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-            Convierte tu rebusque en un
-            <span class="ink-underline">negocio formal</span>
-            que sí crece.
+          <h1 class="font-display text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl md:text-6xl">
+            RUTA FORMAL
           </h1>
+          <p class="mt-2 font-display text-2xl font-semibold text-cta md:text-3xl">
+            Crece, Formalízate, Emprende
+          </p>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Cursos cortos y prácticos para registrarte, facturar, pagar impuestos sin miedo
-            y proteger tu trabajo. Hecho para quienes empiezan de cero.
+            Capacitación y formalización para jóvenes independientes de 25 a 29 años.
+            Aprende vendiendo, formaliza tu negocio y participa por capital semilla.
           </p>
           <div class="mt-9 flex flex-wrap items-center gap-3">
-            <Button size="lg" as-child>
-              <RouterLink to="/cursos">
-                Ver los cursos <ArrowRight />
+            <Button size="lg" class="bg-cta text-cta-foreground hover:bg-cta/90" as-child>
+              <RouterLink to="/inscripcion">
+                Quiero formalizarme <ArrowRight />
               </RouterLink>
             </Button>
             <Button size="lg" variant="outline" as-child>
-              <RouterLink to="/login">Empezar gratis</RouterLink>
+              <RouterLink to="/cursos">Ver los 6 módulos</RouterLink>
             </Button>
           </div>
 
-          <dl class="mt-14 grid max-w-md grid-cols-3 gap-6">
+          <dl class="mt-14 grid max-w-lg grid-cols-3 gap-6">
             <div>
-              <dt class="font-display text-3xl font-bold">6</dt>
-              <dd class="text-sm text-muted-foreground">cursos prácticos</dd>
+              <dt class="font-display text-3xl font-bold text-primary">6</dt>
+              <dd class="text-sm text-muted-foreground">meses de formación</dd>
             </div>
             <div>
-              <dt class="font-display text-3xl font-bold">100%</dt>
-              <dd class="text-sm text-muted-foreground">a tu ritmo</dd>
+              <dt class="font-display text-3xl font-bold text-success">2</dt>
+              <dd class="text-sm text-muted-foreground">rutas disponibles</dd>
             </div>
             <div>
-              <dt class="font-display text-3xl font-bold">0</dt>
-              <dd class="text-sm text-muted-foreground">tecnicismos raros</dd>
+              <dt class="font-display text-3xl font-bold text-cta">S/5k</dt>
+              <dd class="text-sm text-muted-foreground">capital semilla</dd>
             </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- PILARES -->
+    <!-- QUÉ ES -->
     <section class="container py-20">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-xl">
-          <h2 class="font-display text-3xl font-bold tracking-tight">
-            Todo lo que nadie te explicó
-          </h2>
-          <p class="mt-3 text-muted-foreground">
-            Cuatro frentes para dejar la informalidad atrás, paso a paso.
-          </p>
-        </div>
-        <TrendingUp class="hidden h-10 w-10 text-primary md:block" />
-      </div>
-
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          v-for="p in pillars"
-          :key="p.title"
-          class="rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/20"
-        >
-          <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary">
-            <component :is="p.icon" class="h-5 w-5 text-foreground" />
-          </div>
-          <h3 class="mt-4 font-display text-base font-semibold">{{ p.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ p.desc }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CURSOS DESTACADOS -->
-    <section class="container py-4">
-      <div class="flex items-end justify-between gap-4">
-        <h2 class="font-display text-3xl font-bold tracking-tight">Empieza por aquí</h2>
-        <RouterLink
-          to="/cursos"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-        >
-          Ver todos <ArrowRight class="h-4 w-4" />
-        </RouterLink>
-      </div>
-
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        <template v-if="store.loadingCatalog && !featured.length">
-          <Skeleton v-for="i in 3" :key="i" class="h-64 rounded-xl" />
-        </template>
-        <CourseCard v-for="course in featured" v-else :key="course.id" :course="course" />
-      </div>
-    </section>
-
-    <!-- CÓMO FUNCIONA -->
-    <section class="container py-20">
-      <div class="rounded-2xl border border-border bg-foreground px-6 py-14 text-background md:px-14">
-        <h2 class="font-display text-3xl font-bold tracking-tight">Cómo funciona</h2>
-        <p class="mt-3 max-w-lg text-background/70">
-          Tres pasos entre tú y un trabajo formal. Sin vueltas.
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="font-display text-3xl font-bold tracking-tight text-primary">
+          ¿Qué es RUTA FORMAL?
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+          Un programa público de capacitación para reducir la informalidad del empleo en jóvenes
+          trabajadores independientes. Combina ventas reales, marketing digital, gestión de negocio
+          y formalización progresiva con herramientas del Estado.
         </p>
-        <div class="mt-10 grid gap-8 md:grid-cols-3">
-          <div v-for="s in steps" :key="s.n" class="border-t border-background/20 pt-5">
-            <span class="font-display text-sm font-semibold text-primary">{{ s.n }}</span>
-            <h3 class="mt-2 font-display text-xl font-semibold">{{ s.title }}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-background/70">{{ s.desc }}</p>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="bg-secondary/50 py-20">
+      <div class="container">
+        <h2 class="font-display text-3xl font-bold tracking-tight text-primary">Beneficios</h2>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="b in benefits"
+            :key="b.title"
+            class="rounded-xl border border-border bg-card p-6 shadow-sm"
+          >
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
+              <component :is="b.icon" class="h-5 w-5 text-primary" />
+            </div>
+            <h3 class="mt-4 font-display font-semibold">{{ b.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ b.desc }}</p>
           </div>
         </div>
-        <Button size="lg" variant="secondary" class="mt-10" as-child>
-          <RouterLink to="/login">Crear mi cuenta <ArrowRight /></RouterLink>
+      </div>
+    </section>
+
+    <!-- DOS RUTAS -->
+    <section class="container py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-primary">Para quién es</h2>
+      <p class="mt-3 max-w-xl text-muted-foreground">
+        Elige la ruta que mejor se adapte a tu situación. Ambas incluyen formalización transversal.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border-2 border-primary/20 bg-card p-8">
+          <Briefcase class="h-8 w-8 text-primary" />
+          <h3 class="mt-4 font-display text-xl font-bold">Ruta A · Autoempleo formal</h3>
+          <p class="mt-3 text-muted-foreground">
+            Para quienes tienen o quieren iniciar su propio negocio: ventas, redes, RUC y crecimiento.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> Emprendimiento propio</li>
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> Catálogo y vitrina digital</li>
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> RUC y facturación</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border-2 border-cta/30 bg-card p-8">
+          <Users class="h-8 w-8 text-cta" />
+          <h3 class="mt-4 font-display text-xl font-bold">Ruta B · Empleo formal</h3>
+          <p class="mt-3 text-muted-foreground">
+            Para quienes buscan insertarse en el mercado laboral formal con herramientas y certificación.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> Certificado Único Laboral</li>
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> Verifica tu Chamba</li>
+            <li class="flex items-center gap-2"><CheckCircle2 class="h-4 w-4 text-success" /> Habilidades para empleadores</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 MESES -->
+    <section class="bg-primary py-20 text-primary-foreground">
+      <div class="container">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Cómo funciona · 6 meses</h2>
+        <p class="mt-3 max-w-lg text-primary-foreground/80">
+          Cada mes tiene un módulo, un hito y un entregable concreto.
+        </p>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            v-for="m in months"
+            :key="m.n"
+            class="rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 p-5"
+          >
+            <span class="font-display text-sm font-bold text-cta">Mes {{ m.n }}</span>
+            <h3 class="mt-2 font-display font-semibold">{{ m.title }}</h3>
+            <p class="mt-1 text-sm text-primary-foreground/70">Hito: {{ m.hito }}</p>
+          </div>
+        </div>
+        <Button size="lg" class="mt-10 bg-cta text-cta-foreground hover:bg-cta/90" as-child>
+          <RouterLink to="/inscripcion">Inscribirme ahora <ArrowRight /></RouterLink>
         </Button>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="container py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-primary">Testimonios</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <blockquote
+          v-for="t in testimonials"
+          :key="t.name"
+          class="rounded-xl border border-border bg-card p-6"
+        >
+          <p class="text-sm leading-relaxed text-muted-foreground">"{{ t.text }}"</p>
+          <footer class="mt-4">
+            <p class="font-medium">{{ t.name }}</p>
+            <p class="text-xs text-muted-foreground">{{ t.route }}</p>
+          </footer>
+        </blockquote>
       </div>
     </section>
   </div>

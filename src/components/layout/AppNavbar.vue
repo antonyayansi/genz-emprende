@@ -25,7 +25,8 @@ const mobileOpen = ref(false);
 
 const links = [
   { name: "Inicio", to: "/" },
-  { name: "Cursos", to: "/cursos" },
+  { name: "Módulos", to: "/cursos" },
+  { name: "Recursos", to: "/recursos" },
 ];
 
 async function handleLogin() {
@@ -87,6 +88,9 @@ async function handleLogout() {
                 </span>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem v-if="auth.isAdmin" @select="router.push('/admin')">
+                Panel admin
+              </DropdownMenuItem>
               <DropdownMenuItem @select="router.push('/dashboard')">
                 <LayoutDashboard /> Mi panel
               </DropdownMenuItem>

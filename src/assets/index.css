@@ -4,36 +4,42 @@
 
 @layer base {
   :root {
-    /* Warm paper canvas + ember accent — a confident, minimalist identity */
-    --background: 40 36% 98%;
-    --foreground: 24 12% 11%;
+    /* RUTA FORMAL — Azul #1A3A5C, Verde #2E7D32, Naranja #E67E22 */
+    --background: 216 33% 97%;
+    --foreground: 0 0% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 24 12% 11%;
+    --card-foreground: 0 0% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 24 12% 11%;
+    --popover-foreground: 0 0% 20%;
 
-    --primary: 16 88% 51%;
-    --primary-foreground: 40 40% 99%;
+    --primary: 210 55% 23%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 16% 94%;
-    --secondary-foreground: 24 14% 18%;
+    --secondary: 216 25% 94%;
+    --secondary-foreground: 210 40% 18%;
 
-    --muted: 30 14% 95%;
-    --muted-foreground: 24 6% 44%;
+    --muted: 216 20% 95%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 18 100% 96%;
-    --accent-foreground: 16 70% 38%;
+    --accent: 27 78% 95%;
+    --accent-foreground: 27 76% 40%;
+
+    --success: 123 46% 34%;
+    --success-foreground: 0 0% 100%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 28 14% 89%;
-    --input: 28 14% 87%;
-    --ring: 16 88% 51%;
+    --border: 216 18% 88%;
+    --input: 216 18% 86%;
+    --ring: 210 55% 23%;
 
-    --radius: 0.7rem;
+    --cta: 27 76% 52%;
+    --cta-foreground: 0 0% 100%;
+
+    --radius: 0.75rem;
   }
 
   .dark {
